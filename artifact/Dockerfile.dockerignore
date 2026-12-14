@@ -1,0 +1,7 @@
+.git
+.lake
+**/.DS_Store
+**/*.dSYM
+Vbcf/c/vbcf_c
+Vbcf/c/trace_test
+EmbC/c/test_vec

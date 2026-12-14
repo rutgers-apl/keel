@@ -1,0 +1,54 @@
+== prod: 361 objects on BCF's checker, 361 on Keel, 361 on both
+loaded in every run: BCF 359, Keel 359; same verdict 361/361
+proofs per load equal on 361/361 objects; proofs per load (sum of medians): BCF 80861, Keel 80861
+check errors: BCF 0, Keel 0
+  load time (wall)             total of per-object medians: BCF   1358.13 s   Keel   1363.69 s   Keel/BCF 1.004
+  user (cvc5, bpftool)         total of per-object medians: BCF    929.68 s   Keel    931.77 s   Keel/BCF 1.002
+  system (verifier+checker)    total of per-object medians: BCF    357.13 s   Keel    359.42 s   Keel/BCF 1.006
+  checker                      total of per-object medians: BCF      1.68 s   Keel      1.15 s   Keel/BCF 0.682
+  per-object load-time ratio Keel/BCF: geomean 0.9996 (95% CI 0.9978-1.0013), median 0.9998, min 0.946, max 1.066
+  run-to-run variation of load time (median CV): BCF 0.0122, Keel 0.0125
+  checker share of load time: BCF median 0.052% max 1.11%; Keel median 0.043% max 0.44%
+  per-proof check time BCF : n=403615 median 12.1 us  p99 121.7 us  max 1.29 ms
+  per-proof check time Keel: n=403615 median 11.4 us  p99 58.3 us  max 0.71 ms
+  slowest objects (wall BCF / Keel s, checker BCF / Keel ms, proofs):
+    clang-16_-O1_test_from_hep_fib_no_log_skb0x0.o            59.78   58.63      61.8     53.7  5284
+    clang-17_-O1_test_from_hep_fib_no_log_skb0x0.o            59.29   58.64      58.7     53.6  5284
+    clang-15_-O1_test_from_hep_fib_no_log_skb0x0.o            58.70   58.08      57.7     51.0  5252
+    clang-16_-O1_felix_bin_bpf_from_hep_fib_dsr_no_log_co-r   57.22   58.85      51.4     53.1  5252
+    clang-15_-O1_felix_bin_bpf_from_hep_fib_dsr_no_log_co-r   57.08   58.69      51.7     54.3  5252
+  not loaded on some run: ['clang-17_-O1_bpf_overlay.o', 'clang-20_-O1_bpf_overlay.o']
+  dmesg lines of interest on prod-bcf: 0
+  dmesg lines of interest on prod-keel: 0
+== debug: 361 objects on BCF's checker, 361 on Keel, 361 on both
+loaded in every run: BCF 359, Keel 359; same verdict 361/361
+proofs per load equal on 361/361 objects; proofs per load (sum of medians): BCF 80861, Keel 80861
+check errors: BCF 0, Keel 0
+  load time (wall)             total of per-object medians: BCF   3955.88 s   Keel   3952.86 s   Keel/BCF 0.999
+  user (cvc5, bpftool)         total of per-object medians: BCF    975.44 s   Keel    972.96 s   Keel/BCF 0.997
+  system (verifier+checker)    total of per-object medians: BCF   2811.50 s   Keel   2809.84 s   Keel/BCF 0.999
+  checker                      total of per-object medians: BCF     34.98 s   Keel     11.17 s   Keel/BCF 0.319
+  per-object load-time ratio Keel/BCF: geomean 1.0020 (95% CI 0.9986-1.0054), median 1.0023, min 0.833, max 1.239
+  run-to-run variation of load time (median CV): BCF 0.0048, Keel 0.0047
+  checker share of load time: BCF median 0.154% max 17.21%; Keel median 0.103% max 0.66%
+  per-proof check time BCF : n=403615 median 110.9 us  p99 2973.2 us  max 48.10 ms
+  per-proof check time Keel: n=403615 median 83.1 us  p99 975.4 us  max 51.11 ms
+  slowest objects (wall BCF / Keel s, checker BCF / Keel ms, proofs):
+    clang-17_-O1_felix_bin_bpf_from_hep_fib_dsr_no_log_co-r  138.98  134.64     803.8    582.2  5252
+    clang-16_-O1_felix_bin_bpf_from_hep_fib_dsr_no_log_co-r  138.24  134.34     798.9    594.6  5252
+    clang-15_-O1_felix_bin_bpf_from_hep_fib_dsr_no_log_co-r  138.18  138.20     789.5    604.5  5252
+    clang-17_-O1_test_from_hep_fib_no_log_skb0x0.o           135.76  136.33     802.1    610.2  5284
+    clang-16_-O1_test_from_hep_fib_no_log_skb0x0.o           135.33  136.61     790.2    610.5  5284
+  not loaded on some run: ['clang-17_-O1_bpf_overlay.o', 'clang-20_-O1_bpf_overlay.o']
+  dmesg lines of interest on debug-bcf: 305
+    [    0.590488] rcu: 	RCU lockdep checking is enabled.
+    [    0.676594] ... MAX_LOCKDEP_SUBCLASSES:  8
+    [    0.678767] ... MAX_LOCKDEP_KEYS:        8192
+    [    0.681060] ... MAX_LOCKDEP_ENTRIES:     32768
+    [    0.682223] ... MAX_LOCKDEP_CHAINS:      65536
+  dmesg lines of interest on debug-keel: 305
+    [    0.594138] rcu: 	RCU lockdep checking is enabled.
+    [    0.679514] ... MAX_LOCKDEP_SUBCLASSES:  8
+    [    0.681691] ... MAX_LOCKDEP_KEYS:        8192
+    [    0.683970] ... MAX_LOCKDEP_ENTRIES:     32768
+    [    0.685139] ... MAX_LOCKDEP_CHAINS:      65536
