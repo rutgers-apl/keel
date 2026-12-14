@@ -26,21 +26,22 @@ RUN git init -q /opt/bcf && cd /opt/bcf \
     && ls bcf-proofs | wc -l
 
 # Keel.  The Lean dependency (the Clight model) is fetched by lake here, at the
-# revision pinned in lake-manifest.json.  The sources come first and the
-# artifact scripts after them, so that changing a script does not rebuild
-# the proofs.
+# revision pinned in lake-manifest.json.  The Lean sources come first and
+# everything else after them, so that changing a script, the kernel files
+# or a README does not rebuild the proofs.
 WORKDIR /opt/keel
 COPY lean-toolchain lakefile.toml lake-manifest.json LICENSE README.md ./
 COPY Bcf.lean BcfMain.lean EmbC.lean Vbcf.lean ./
 COPY Bcf Bcf
 COPY EmbC EmbC
 COPY Vbcf Vbcf
-COPY kernel kernel
-COPY tests tests
 COPY tools tools
 RUN rm -f Vbcf/c/vbcf_c Vbcf/c/trace_test \
     && lake build \
     && lake build Vbcf.Proof.ClightFinal Vbcf.Proof.CostFinal vbcf bcfcheck
+# Files no Lean build reads come after it.
+COPY tests tests
+COPY kernel kernel
 COPY artifact artifact
 RUN sh artifact/scripts/build_tools.sh
 
