@@ -173,14 +173,11 @@ refinement count is 52,397 lines here against the paper's 52,398.
   in-kernel measurements behind the timing claims, from the paper's machine.
 - **Bugs in BCF's checker** (§7, the table of 13 bugs, and the forged
   certificate for rewrite 73): the forged certificates and the tools that
-  build them are not included while our report to BCF's authors is
-  pending.  The supplementary material describes each bug.  Keel's own
-  rewrite table (`Bcf/Rw/Table.lean`, entries 73, 74 and 80) shows the
-  side conditions that make those entries sound.
+  build them are not included.  The supplementary material describes each
+  bug.  Keel's own rewrite table (`Bcf/Rw/Table.lean`, entries 73, 74 and
+  80) shows the side conditions that make those entries sound.
 - **Fuzzing** (§7, 64 million mutated certificates): the fuzzing harness
-  is not included.  It is a tool for finding bugs in BCF's checker, so it is
-  held back with the forged certificates until our report to BCF's authors
-  is out.
+  is not included.
 - **Lines added for the 13 cvc5 rewrites** (633 lines, a median of 35 per
   rule): these were counted when the rules were added; the final
   repository does not separate them.
